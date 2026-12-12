@@ -1,3 +1,4 @@
+
 # GAS LEAK DETECTION SYSTEM USING GAS SENSOR
 
 ## Aim:
@@ -29,7 +30,6 @@ The board is programmable using the Arduino IDE (Integrated Development Environm
 6.	Gas Sensor: Search for the TMP36 sensor in the components panel and drag it into the workspace.
 	
 7.	Breadboard: Drag a small breadboard to the workspace to help with wiring connections.
-  
 8.	Resistor (Optional): A resistor may not be necessary for this simple setup, but you can include it for more accurate readings.
   
 9.	Wires: Use wires to connect the components.
@@ -37,9 +37,7 @@ The board is programmable using the Arduino IDE (Integrated Development Environm
 •	MQ-2 Pins:
 
 o	VCC: Connect this pin to the Arduino 5V pin.
-
 o	GND: Connect this pin to the Arduino GND pin.
-
 o	Analog Output (A0): Connect this pin to an analog input pin on the Arduino (e.g., A0).
 
 o	Digital Output (D0): (Optional) Connect this pin to a digital input pin on the Arduino if you want to use the sensor’s digital threshold output.
@@ -79,8 +77,53 @@ Step 7: Save Your Work
 •	Stop Simulation: Click "Stop Simulation" to end the simulation.
 
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
+## CIRCUIT DIAGRAM
+<img width="753" height="381" alt="564574555-e46a443a-5c4b-45f6-8ea2-b5a5ffcafb4e" src="https://github.com/user-attachments/assets/711bd2dc-7252-48d3-8554-0429701ec798" />
 
 ## PROGRAM
+```c
+#include <LiquidCrystal.h>
+// initialize the library with the numbers of the interface pins
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+void setup() {
+  Serial.begin(9600);
+  // set up the LCD's number of columns and rows:
+  lcd.begin(16, 2);
+  pinMode(13,OUTPUT);
+  pinMode(7,OUTPUT);
+  pinMode(6,OUTPUT);
+}
+void loop() {
+  int gas_data;
+  gas_data = analogRead(A0);
+  lcd.setCursor(00,00);
+  lcd.print("Gas :");
+  lcd.setCursor(6,00);
+  lcd.print(gas_data);
+  if(gas_data > 800){
+  	digitalWrite(13,HIGH);
+    delay(100);
+    digitalWrite(13,LOW);
+    lcd.setCursor(00,1);
+    lcd.print("DANGER");
+  }else if(gas_data > 700){
+    digitalWrite(6,HIGH);
+  	delay(100);
+    digitalWrite(6,LOW);
+    lcd.setCursor(00,1);
+    lcd.print("WARNING");
+  }else {
+    digitalWrite(7,HIGH);
+    lcd.setCursor(00,1);
+    lcd.print("SAFE");
+  }
+  Serial.println(gas_data);
+  delay(100);
+  lcd.clear();
+}
+```
 ## OUPUT
+<img width="753" height="430" alt="564574941-f06d242d-a971-4533-be55-2db616480d52" src="https://github.com/user-attachments/assets/b1957831-6487-4c7c-abe2-efd466cc05b6" />
+
 ## Result:
 The quality of air is measured using Gas Sensor MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD Verified Successfully.
